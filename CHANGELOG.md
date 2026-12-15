@@ -12,7 +12,7 @@ First working version.
 - Next.js application with 36 modules: dashboard, taxonomy, encyclopedia with 3D structures, state atlas, knowledge graph, supply chain, cross-sector explorer, statistics explorers, security and safety libraries, simulation laboratory, research index, academy, reports and sharing, assistant, private self-assessment, data registry, administration.
 - Accounts with sessions, CSRF protection, rate limiting, audit log and account deletion.
 - Test suites: 68 API tests, 12 unit tests, 84 end-to-end, accessibility and mobile tests.
-- Documentation set, Docker Compose stack and CI workflow (the last two not yet run).
+- Documentation set, CI workflow (passing on GitHub Actions) and a Docker Compose stack (not yet run).
 - README screenshots (`scripts/capture-screenshots.mjs`) and a static project page for GitHub Pages (`docs/index.html`).
 
 ### Fixed during verification
@@ -22,4 +22,5 @@ First working version.
 - Small touch targets in related-link lists; horizontal overflow on the overview page at phone width.
 - Uvicorn's access log recorded query strings; it is now disabled in favour of the path-only structured log.
 - Deleting an account now also deletes that user's published collections.
+- A fresh clone could not build the web app because `apps/web/public/` did not exist (found by the first CI run).
 - Radar chart axis labels were clipped in narrow cards; long names now wrap.

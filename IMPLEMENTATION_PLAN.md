@@ -15,10 +15,11 @@ Legend: ✅ implemented and covered by automated tests · 🟡 implemented, chec
 | `pnpm typecheck`, `uv run ruff check .` | clean |
 | `next build` with the API unreachable | succeeds |
 | `atlas seed` | 0 warnings (no dangling references) |
+| GitHub Actions CI on a clean Ubuntu runner | All jobs pass (API on SQLite and PostgreSQL 17, web, end-to-end with Chromium). The first run exposed a fresh-clone build failure, since fixed |
 | Manual browser review | Desktop, light and dark themes, most modules |
 | Chart palette validator (dataviz) | Passes for both themes; light theme has a contrast warning for four hues, mitigated by labels and a table view on every chart |
 
-Not verified: Docker images and `docker compose up` (no Docker daemon in the authoring environment); the GitHub Actions workflow (never run); Firefox and Safari; screen-reader testing with real assistive technology; the generative assistant path (no API key was configured — only the retrieval path is tested); load or performance testing.
+Not verified: Docker images and `docker compose up` (no Docker daemon in the authoring environment); Firefox and Safari; screen-reader testing with real assistive technology; the generative assistant path (no API key was configured — only the retrieval path is tested); load or performance testing.
 
 ## Phase 1 — Foundation
 
@@ -30,7 +31,8 @@ Not verified: Docker images and `docker compose up` (no Docker daemon in the aut
 | Disclosure layer (geography limit, entity allow-list, minimum cell size, field deny-list) | ✅ |
 | Source registry (76 sources, 10 datasets) and seed loader | ✅ |
 | Design system, app shell, 7 groups / 36 modules, breadcrumbs, command palette, light/dark, guided tour | ✅ (tour: 🟡 manual only) |
-| Docker Compose, Dockerfiles, CI workflow | 🟡 written, **not run** |
+| CI workflow (GitHub Actions: lint, API tests on SQLite and PostgreSQL 17, typecheck, unit tests, build, end-to-end) | ✅ passing on pull request #1 |
+| Docker Compose, Dockerfiles | 🟡 written, **not run** |
 
 ## Phase 2 — Core intelligence
 
@@ -121,7 +123,7 @@ Grouped and paraphrased from the 22 criteria in the project brief; check the bri
 | 14 | Responsive | 🟡 no horizontal overflow on 8 pages at phone width and the drawer works (automated); not reviewed visually on devices |
 | 15 | Tests exist and pass | ✅ 164 automated tests |
 | 16 | Documentation set present | ✅ |
-| 17 | Docker / CI | 🟡 written, not run |
+| 17 | Docker / CI | ✅ CI passing; 🟡 Docker written, not run |
 | 18 | Extensible to other sectors | 🟡 architecture supports it; only the chemical sector exists |
 
 ## Known limitations
@@ -136,7 +138,7 @@ Grouped and paraphrased from the 22 criteria in the project brief; check the bri
 
 ## Next steps, in priority order
 
-1. Run `docker compose up --build` and the CI workflow on a machine with Docker; fix whatever they reveal.
+1. Run `docker compose up --build` on a machine with Docker; fix whatever it reveals.
 2. Obtain a Census API key, run `atlas ingest trade`, review and publish; then ingest Economic Census / ASM tables for value added, capital expenditure and firms.
 3. Subject-matter and legal review of safety, security and regulatory content.
 4. Exercise and evaluate the generative assistant path with an API key, including adversarial prompts.
