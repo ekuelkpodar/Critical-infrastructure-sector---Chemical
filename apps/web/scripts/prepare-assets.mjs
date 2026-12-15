@@ -13,6 +13,7 @@ const conv = (c) => (typeof c[0] === "number" ? [Math.round(((c[0] - 487.5) / 50
 fc.features = fc.features
   .filter((f) => Number(f.id) <= 56)
   .map((f) => ({ type: "Feature", id: Number(f.id), properties: { fips: String(f.id).padStart(2, "0"), name: f.properties.name }, geometry: { ...f.geometry, coordinates: conv(f.geometry.coordinates) } }));
+mkdirSync(new URL("../public/", import.meta.url), { recursive: true });   // absent in a fresh clone: its contents are generated
 writeFileSync(new URL("../public/us-states.geojson", import.meta.url), JSON.stringify(fc));
 console.log(`wrote ${fc.features.length} states`);
 
